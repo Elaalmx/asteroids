@@ -1,0 +1,210 @@
+============================================================
+MASTER SETUP FILE
+Mac → Linux Dev Environment
+SSH • Git • VS Code • Directory Tree • .gitignore
+============================================================
+
+
+############################################################
+# 0. CREATE FULL DEVELOPMENT DIRECTORY TREE ON THE MAC
+############################################################
+
+mkdir -p \
+~/dev/ai \
+~/dev/archive \
+~/dev/benchmarks \
+~/dev/configs \
+~/dev/containers \
+~/dev/design \
+~/dev/docs \
+~/dev/ideas \
+~/dev/logs \
+~/dev/notes \
+~/dev/packages \
+~/dev/playground \
+~/dev/projects/c \
+~/dev/projects/c++ \
+~/dev/projects/go \
+~/dev/projects/javascript \
+~/dev/projects/python/boot.dev/asteroids \
+~/dev/projects/python/claude/learning/daily_training \
+~/dev/projects/python/claude/learning/"Planning notes" \
+~/dev/projects/python/claude/learning/planningnotes2 \
+~/dev/projects/python/python_crase_course/chapters/ch_02_09_files \
+~/dev/projects/python/python_crase_course/chapters/ch_10_files \
+~/dev/projects/python/python_crase_course/chapters/ch_11_files \
+~/dev/projects/python/python_crase_course/projects_part_2 \
+~/dev/projects/rust \
+~/dev/projects/web \
+~/dev/readinglist/cheat_sheets \
+~/dev/readinglist/current_learning \
+~/dev/readinglist/python_books \
+~/dev/readinglist/sql \
+~/dev/sandbox \
+~/dev/snippets \
+~/dev/templates \
+~/dev/tests/simple_test \
+~/dev/tools \
+~/dev/.vscode \
+~/dev/webassets
+
+
+
+############################################################
+# 1. GENERATE SSH KEY ON THE MAC (IF NOT ALREADY PRESENT)
+############################################################
+
+ssh-keygen -t ed25519 -C "macbook-pro" -f ~/.ssh/id_ed25519
+
+
+
+############################################################
+# 2. COPY MAC PUBLIC KEY TO LINUX SERVER
+############################################################
+
+ssh-copy-id -i ~/.ssh/id_ed25519.pub taylor@gmktec.tail67d7f4.ts.net
+
+# If ssh-copy-id is missing:
+#   cat ~/.ssh/id_ed25519.pub
+#   ssh taylor@gmktec.tail67d7f4.ts.net
+#   mkdir -p ~/.ssh
+#   nano ~/.ssh/authorized_keys
+#   (paste key)
+#   chmod 700 ~/.ssh
+#   chmod 600 ~/.ssh/authorized_keys
+
+
+
+############################################################
+# 3. MAC SSH CONFIG (~/.ssh/config)
+############################################################
+
+Host gmktec
+  HostName gmktec.tail67d7f4.ts.net
+  User taylor
+  IdentityFile ~/.ssh/id_ed25519
+
+
+
+############################################################
+# 4. TEST SSH FROM MAC (SHOULD NOT ASK FOR PASSWORD)
+############################################################
+
+ssh gmktec
+
+
+
+############################################################
+# 5. CLONE THE REPO FROM LINUX TO THE MAC
+############################################################
+
+git clone ssh://taylor@gmktec/home/taylor/dev/projects/python/boot.dev/asteroids
+
+
+
+############################################################
+# 6. OPEN THE REPO IN VS CODE ON THE MAC
+############################################################
+
+code asteroids
+
+
+
+############################################################
+# 7. VS CODE REMOTE-SSH
+############################################################
+
+# Connect using the alias "gmktec" (NOT the full hostname).
+
+
+
+############################################################
+# 8. ON THE LINUX SERVER: ENSURE LINUX HAS ITS OWN SSH KEY
+############################################################
+
+ssh taylor@gmktec
+
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -C "linux-self-auth"
+cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys
+
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/*
+
+
+
+############################################################
+# 9. VERIFY LINUX CAN SSH TO ITSELF WITHOUT PASSWORD
+############################################################
+
+ssh gmktec
+
+
+
+############################################################
+# 10. VERIFY GIT REMOTE URL (ON BOTH MAC AND LINUX)
+############################################################
+
+git remote -v
+
+# Should be:
+# origin  ssh://taylor@gmktec/home/taylor/dev/projects/python/boot.dev/asteroids
+
+
+
+############################################################
+# 11. TEST GIT PUSH (SHOULD NOT ASK FOR PASSWORD)
+############################################################
+
+git push
+
+
+
+############################################################
+# 12. PROJECT .gitignore (CREATE IN PROJECT ROOT)
+############################################################
+
+# -----------------------------
+# Python cache / build files
+# -----------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+*.egg-info/
+*.egg
+*.log
+
+# -----------------------------
+# Virtual environments
+# -----------------------------
+.venv/
+venv/
+env/
+
+# -----------------------------
+# uv (Python package manager)
+# -----------------------------
+.uv/
+.uv_cache/
+.uv_lock/
+.python-version
+
+# -----------------------------
+# OS / Editor files
+# -----------------------------
+.DS_Store
+Thumbs.db
+
+# VS Code settings (optional)
+.vscode/
+
+# -----------------------------
+# Game logs
+# -----------------------------
+game_state.jsonl
+
+
+============================================================
+END OF MASTER SETUP FILE
+============================================================
